@@ -26,13 +26,13 @@
 | --- | --- | --- |
 | Phase | `phase/<Phase>-<작업명>` | `phase/001-item-data` |
 | Issue | `issue/<Phase>-<Issue>-<작업명>` | `issue/001-42-item-model` |
-| Task | `work/<Phase>-<Issue>-<Task>-<작업명>` | `work/001-42-001-item-id` |
+| Task | `task/<Phase>-<Issue>-<Task>-<작업명>` | `task/001-42-001-item-id` |
 
 ## 브랜치 병합
 
 | 병합 방향 | 병합 방식 |
 | --- | --- |
-| `work` → 상위 `issue` | Squash merge |
+| `task` → 상위 `issue` | Squash merge |
 | `issue` → 상위 `phase` | Merge commit |
 | `phase` → `main` | Merge commit |
 

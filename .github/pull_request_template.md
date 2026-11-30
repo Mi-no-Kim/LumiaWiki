@@ -10,7 +10,7 @@
 <!--
 PR 작성 예시
 
-1. work → issue
+1. task → issue
 제목 — 아이템 목록에 분류 필터 추가
 관련 작업 — Phase 001 / Issue #42 / Task 001
 변경 내용
