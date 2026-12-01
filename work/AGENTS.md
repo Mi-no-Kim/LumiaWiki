@@ -50,7 +50,7 @@ Task PR이 상위 Issue 브랜치에 병합된 것을 확인한 뒤 Task 문서�
 
 ## Issue 생성
 
-GitHub에 Issue를 등록할 때는 [GitHub Issue 등록 양식](../.github/ISSUE_TEMPLATE/issue.md)을 사용한다. 목적·범위·완료 조건을 로컬 Issue 기록과 맞춘다.
+로컬 Issue를 GitHub에 등록할 때는 [GitHub Issue 등록 양식](../.github/ISSUE_TEMPLATE/issue.md)을 사용한다. 목적·범위·완료 조건을 로컬 Issue 기록과 맞춘다.
 
 같은 목적을 위해 함께 계획하고 확인할 일은 한 Issue에 묶는다. 별도로 진행하거나 검토할 이유가 있을 때 나눈다.
 
@@ -65,6 +65,8 @@ Issue를 만들 때 **목적**, **완료 조건**, **할 일**을 함께 읽고,
 ## Task 생성
 
 새 Task의 초안 작성, GitHub 하위 Issue 등록, Task 브랜치 준비에는 [Task 생성·등록 스킬](../.agents/skills/create-task/SKILL.md)을 적용한다. 등록을 마친 Task는 **미착수** 상태로 둔다.
+
+Task를 GitHub 하위 Issue로 등록할 때는 [GitHub Task 게시 양식](../.github/ISSUE_TEMPLATE/task.md)을 사용한다.
 
 ## Task 진행
 
