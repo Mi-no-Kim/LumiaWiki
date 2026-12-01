@@ -30,15 +30,17 @@
 
 ## 브랜치 병합
 
-| 병합 방향 | 병합 방식 |
-| --- | --- |
-| `task` → 상위 `issue` | Squash merge |
-| `issue` → 상위 `phase` | Merge commit |
-| `phase` → `main` | Merge commit |
+| 병합 방향 | 병합 방식 | PR 제목 형식 |
+| --- | --- | --- |
+| `task` → 상위 `issue` | Squash merge | `Task <상위 Issue 번호>-<Task 순번> — <변경 요약>` |
+| `issue` → 상위 `phase` | Merge commit | `Issue #<번호> — <변경 요약>` |
+| `phase` → `main` | Merge commit | `Phase <번호> — <변경 요약>` |
 
 Task 브랜치에서는 확인한 결과를 여러 번 나눠 커밋할 수 있다. Task별 최종 결과는 Squash merge로 Issue에 커밋 하나로 남긴다. Issue와 Phase를 병합할 때는 하위 커밋과 병합 지점을 보존한다.
 
-PR을 만들 때는 [PR 양식](../.github/pull_request_template.md)을 사용한다. 위 표에 해당하는 PR은 출발·도착 브랜치를 표에서 확인한다.
+PR을 만들 때는 위 표에서 출발·도착 브랜치와 제목 형식을 확인하고 [PR 양식](../.github/pull_request_template.md)을 사용한다. 제목의 Task 순번은 Task 문서 파일명과 맞춘다.
+
+Task PR이 상위 Issue 브랜치에 병합된 것을 확인한 뒤 Task 문서에 연결된 GitHub 하위 Issue를 **완료**로 닫는다.
 
 ## Phase 계획
 
