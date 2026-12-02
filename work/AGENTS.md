@@ -30,15 +30,17 @@
 
 ## 브랜치 병합
 
-| 병합 방향 | 병합 방식 |
-| --- | --- |
-| `task` → 상위 `issue` | Squash merge |
-| `issue` → 상위 `phase` | Merge commit |
-| `phase` → `main` | Merge commit |
+| 병합 방향 | 병합 방식 | PR 제목 형식 |
+| --- | --- | --- |
+| `task` → 상위 `issue` | Squash merge | `Task <상위 Issue 번호>-<Task 순번> — <변경 요약>` |
+| `issue` → 상위 `phase` | Merge commit | `Issue #<번호> — <변경 요약>` |
+| `phase` → `main` | Merge commit | `Phase <번호> — <변경 요약>` |
 
-Task별 최종 결과는 Issue에 커밋 하나로 남긴다. Issue와 Phase를 병합할 때는 하위 커밋과 병합 지점을 보존한다.
+Task 브랜치에서는 확인한 결과를 여러 번 나눠 커밋할 수 있다. Task별 최종 결과는 Squash merge로 Issue에 커밋 하나로 남긴다. Issue와 Phase를 병합할 때는 하위 커밋과 병합 지점을 보존한다.
 
-PR을 만들 때는 [PR 양식](../.github/pull_request_template.md)을 사용한다. 위 표에 해당하는 PR은 출발·도착 브랜치를 표에서 확인한다.
+PR을 만들 때는 위 표에서 출발·도착 브랜치와 제목 형식을 확인하고 [PR 양식](../.github/pull_request_template.md)을 사용한다. 제목의 Task 순번은 Task 문서 파일명과 맞춘다.
+
+Task PR이 상위 Issue 브랜치에 병합된 것을 확인한 뒤 Task 문서에 연결된 GitHub 하위 Issue를 **완료**로 닫는다.
 
 ## Phase 계획
 
@@ -48,7 +50,7 @@ PR을 만들 때는 [PR 양식](../.github/pull_request_template.md)을 사용�
 
 ## Issue 생성
 
-GitHub에 Issue를 등록할 때는 [GitHub Issue 등록 양식](../.github/ISSUE_TEMPLATE/issue.md)을 사용한다. 목적·범위·완료 조건을 로컬 Issue 기록과 맞춘다.
+로컬 Issue를 GitHub에 등록할 때는 [GitHub Issue 등록 양식](../.github/ISSUE_TEMPLATE/issue.md)을 사용한다. 목적·범위·완료 조건을 로컬 Issue 기록과 맞춘다.
 
 같은 목적을 위해 함께 계획하고 확인할 일은 한 Issue에 묶는다. 별도로 진행하거나 검토할 이유가 있을 때 나눈다.
 
@@ -60,10 +62,24 @@ Issue를 만들 때 **목적**, **완료 조건**, **할 일**을 함께 읽고,
 - **변경 범위 확대** — 한 화면을 수정하면서 다른 화면이나 공통 컴포넌트까지 정리하는 일
 - **합의한 기준 변경** — 내부 구현을 수정하면서 기존 API의 응답 형식까지 바꾸는 일
 
+## Task 생성
+
+새 Task의 초안 작성, GitHub 하위 Issue 등록, Task 브랜치 준비에는 [Task 생성·등록 스킬](../.agents/skills/create-task/SKILL.md)을 적용한다. 등록을 마친 Task는 **미착수** 상태로 둔다.
+
+Task를 GitHub 하위 Issue로 등록할 때는 [GitHub Task 게시 양식](../.github/ISSUE_TEMPLATE/task.md)을 사용한다.
+
 ## Task 진행
 
 상위 Issue의 **목적**과 **하면 안 되는 일**을 따르고, **완료 조건**을 참고한다. Task에만 적용되는 제한은 필요할 때 Issue의 해당 할 일에 짧게 적는다.
 
-착수 전에 Task 문서에 작업과 결과 확인을 작은 체크리스트 항목으로 나눠 순서대로 적는다. 확인한 변경을 커밋할 지점에는 체크박스 없이 **커밋** 줄을 넣는다. 그 줄에 도달하면 해당 변경을 실제로 커밋하고, 생성된 것을 확인한 뒤 다음 할 일을 진행한다.
+착수 전에 Task 문서에 작업과 결과 확인을 작은 체크리스트 항목으로 나눠 순서대로 적는다. 한 항목에는 한 번에 수행하거나 확인할 일 하나를 적는다. 커밋 지점은 체크박스 없는 **커밋** 줄로 표시한다. 그 지점에서만 커밋하고 결과를 확인한다.
 
-할 일과 계획한 커밋을 마치면 Task 문서의 상태를 **완료**로 바꾼다. 필수 확인이 실패했거나 남아 있으면 **진행 중**으로 두고 그 내용을 Task 문서에 한 줄로 적는다. 연결된 Task 문서의 상태가 **완료**일 때만 Issue의 해당 할 일을 체크한다.
+사용자가 Task 착수를 요청하면 Task 문서와 작업 현황을 **진행 중**으로 갱신하고, 계획에 착수 커밋이 있으면 실행한다. 착수 기록을 마치면 Task 범위와 첫 논의 항목을 알려 응답을 끝내고 사용자의 답을 기다린다.
+
+함께 정할 사항은 합의한 내용만 문서에 반영한다.
+
+사용자가 현재 Task 계획에 없는 작업을 요청하면 착수 전에 현재 Task의 할 일에 추가할지 묻는다. 추가한다면 목록의 어느 위치에 둘지, 별도 작업으로 다룬다면 어느 Task나 Issue에 둘지도 사용자에게 확인한다.
+
+할 일과 필수 확인을 마치면 Task 문서의 상태를 **완료**로 바꾸고 상위 Issue의 해당 할 일을 체크한 뒤 작업 현황에서 Task를 뺀다. 이 변경을 마지막 커밋에 담는다. 필수 확인이 실패했거나 남아 있으면 Task를 **진행 중**으로 두고 그 내용을 Task 문서에 한 줄로 적는다.
+
+Task 문서의 마지막 **커밋** 줄 다음에 **PR 작성** 줄을 둔다. 마지막 커밋을 확인한 뒤 [PR 작성·검수 스킬](../.agents/skills/pr-writing/SKILL.md)에 따라 상위 Issue 브랜치를 대상으로 PR 초안을 작성한다.
