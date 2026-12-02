@@ -1,0 +1,11 @@
+{
+  "name": "lumiawiki",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write --prose-wrap preserve --end-of-line auto \"*.md\" \"docs/**/*.md\" \"work/**/*.md\" \".github/**/*.md\"",
+    "format:files": "prettier --write --parser markdown --prose-wrap preserve --end-of-line auto"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}
