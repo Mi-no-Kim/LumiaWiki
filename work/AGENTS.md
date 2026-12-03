@@ -50,6 +50,8 @@ Task PR이 상위 Issue 브랜치에 병합된 것을 확인한 뒤 Task 문서�
 
 ## Issue 생성
 
+Issue 초안 작성, GitHub 등록, 브랜치와 로컬 기록 연결에는 [Issue 생성·등록 스킬](../.agents/skills/create-issue/SKILL.md)을 적용한다.
+
 로컬 Issue를 GitHub에 등록할 때는 [GitHub Issue 등록 양식](../.github/ISSUE_TEMPLATE/issue.md)을 사용한다. 목적·범위·완료 조건을 로컬 Issue 기록과 맞춘다.
 
 같은 목적을 위해 함께 계획하고 확인할 일은 한 Issue에 묶는다. 별도로 진행하거나 검토할 이유가 있을 때 나눈다.
